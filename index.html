@@ -1,0 +1,68 @@
+<div id="app">
+    <h2>{{ mensaje }}</h2>
+    <h3>{{ estado }} - {{ estado?"Abierto":"Cerrado" }} </h3>
+
+    <button v-on:click="estado=!estado">{{ estado?"Cerrar Tienda":"Abrir Tienda" }}</button>
+
+    <div v-if="estado">
+        <h1>Tienda Virtual</h1>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <td>ID</td>
+                    <td>Producto</td>
+                    <td>PRECIO</td>
+                    <td>IMAGEN</td>
+                    <td>Categoria</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="prod in productos">
+                    <td>{{ prod.id }}</td>
+                    <td>{{ prod.title }}</td>
+                    <td>{{ prod.price }}</td>
+                    <td>
+                        <img :src="prod.image" width="80px" alt="">
+                    </td>
+                    <td>{{ prod.category }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+    const { createApp, ref } = Vue;
+
+    createApp({
+
+        setup(){
+            // declarar variables
+            const mensaje = ref("Aprendiendo Vue CDN");
+            const estado = ref(false);
+            const productos = ref([]);
+
+            // Funcion obtener Productos
+            function obtenerProductos(){
+                fetch('https://fakestoreapi.com/products')
+                .then(res=>res.json())            
+                .then(json=> {
+                    console.log(json);
+                    productos.value = json;
+                })
+            }
+
+            obtenerProductos()
+
+            return {
+                mensaje,
+                estado,
+                productos
+            }
+        }
+    }).mount("#app");
+</script>
